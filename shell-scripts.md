@@ -17,7 +17,7 @@ pm2 list
 curl -X POST -H 'Content-type: application/json' --data '{"content":"Deploy Finished!\nhttps://mp4.okdevtv.com/"}' $KENUWEBHOOK
 ```
 
-### youtube.sh
+### cron-youtube.sh
 ```sh
 #!/bin/zsh
 . ~/.zshrc
