@@ -22,14 +22,14 @@ curl -X POST -H 'Content-type: application/json' --data '{"content":"Deploy Fini
 #!/bin/zsh
 . ~/.zshrc
 
-node ~/git/youtb/cron-channel.js >> /tmp/channel.log
-node ~/git/youtb/cron-youtube.js >> /tmp/youtube.log
-node ~/git/youtb/cron-hourly.js >> /tmp/hourly.log
+node ~/git/youtb/cron/cron-channel.js >> /tmp/channel.log
+node ~/git/youtb/cron/cron-youtube.js >> /tmp/youtube.log
+node ~/git/youtb/cron/cron-hourly.js >> /tmp/hourly.log
 
-curl -X POST -H 'Content-type: application/json' --data '{"text":"Job Finished!\nhttps://mp4.okdevtv.com/"}' $KENUSLACKWEBHOOK
+curl -X POST -H 'Content-type: application/json' --data '{"text":"Cron Job Finished!\nhttps://mp4.okdevtv.com/"}' $KENUSLACKWEBHOOK
 ```
 
 ### `crontab -e`
 ```
-5 0,2,6-23 * * * /home/ec2-user/scripts/youtube.sh >> /tmp/cronyou.log
+5 0,2,6-23 * * * /home/ec2-user/scripts/cron-youtube.sh >> /tmp/cronyou.log
 ```
