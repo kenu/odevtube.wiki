@@ -1,6 +1,19 @@
 # SQL
 
 ```sql
+-- 채널 목록과 마지막 업데이트
+select 
+  max(y.publishedAt) publishedAt,
+  count(y.id) cnt,
+  c.*
+from channels c 
+join youtubes y on c.id = y.ChannelId
+group by c.id
+order by publishedAt desc
+;
+```
+
+```sql
 -- 시간별 publish 통계
 select
 	hr,
